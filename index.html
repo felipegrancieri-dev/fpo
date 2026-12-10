@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gerenciador de FPO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 width=%22512%22 height=%22512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230b6e6e%22/%3E%3Cpath d=%22M150 88h184l44 44v280a16 16 0 0 1-16 16H166a16 16 0 0 1-16-16V104a16 16 0 0 1 16-16z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M334 88l44 44h-28a16 16 0 0 1-16-16z%22 fill=%22%23a9ddd8%22/%3E%3Cg fill=%22%230b6e6e%22%3E%3Ccircle cx=%22190%22 cy=%22196%22 r=%2213%22/%3E%3Crect x=%22220%22 y=%22185%22 width=%22116%22 height=%2222%22 rx=%2211%22/%3E%3Ccircle cx=%22190%22 cy=%22252%22 r=%2213%22/%3E%3Crect x=%22220%22 y=%22241%22 width=%22136%22 height=%2222%22 rx=%2211%22/%3E%3Ccircle cx=%22190%22 cy=%22308%22 r=%2213%22/%3E%3Crect x=%22220%22 y=%22297%22 width=%22100%22 height=%2222%22 rx=%2211%22/%3E%3C/g%3E%3Ccircle cx=%22372%22 cy=%22388%22 r=%2272%22 fill=%22%23f2a33a%22 stroke=%22%230b6e6e%22 stroke-width=%2212%22/%3E%3Cg fill=%22%2312302f%22%3E%3Crect x=%22360%22 y=%22356%22 width=%2224%22 height=%2264%22 rx=%228%22/%3E%3Crect x=%22340%22 y=%22376%22 width=%2264%22 height=%2224%22 rx=%228%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#1b2733;--mut:#5b6b7a;--line:#d5dce3;--acc:#0b6e6e;--acc-ink:#fff;--warn:#b4540a;--dan:#b3261e;--hi:#e3f4f1;--sel:#e8eef3;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181d;--panel:#1a2229;--ink:#e6ecf1;--mut:#93a3b1;--line:#2b3640;--acc:#4fc3c3;--acc-ink:#062222;--warn:#f0a35e;--dan:#ff8a80;--hi:#173535;--sel:#232e37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12181d;--panel:#1a2229;--ink:#e6ecf1;--mut:#93a3b1;--line:#2b3640;--acc:#4fc3c3;--acc-ink:#062222;--warn:#f0a35e;--dan:#ff8a80;--hi:#173535;--sel:#232e37;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
+.mut{color:var(--mut)}.warn{color:var(--warn)}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .brand{font-weight:700;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 14px;font-size:13px;font-weight:600}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:16px;padding:16px 20px;max-width:1200px;margin:0 auto}
+@media(max-width:800px){.wrap{grid-template-columns:1fr;padding:12px}}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:8px 13px;cursor:pointer}
+button:hover{background:var(--sel)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}.pri:hover{background:var(--acc);filter:brightness(1.08)}
+.ghost{background:transparent}.danger{color:var(--dan)}
+input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 10px}
+label{display:block;font-size:13px;color:var(--mut)}label input{margin-top:4px;color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+#list{display:flex;flex-direction:column;gap:6px}
+.est{text-align:left;display:flex;flex-direction:column;border-radius:6px;width:100%}
+.est span{font-size:13px;color:var(--mut)}.est.on{background:var(--sel);border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head p{margin:2px 0 0}.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.fields{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:10px;align-items:end}
+@media(max-width:640px){.fields{grid-template-columns:1fr 1fr}.fields label:nth-child(3),.fields button{grid-column:1/-1}}
+.err{color:var(--dan);margin:8px 0 0;min-height:1.2em}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:10px}.bar input{max-width:340px}
+.tw{overflow-x:auto;max-height:60vh;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:5px 8px;border-bottom:1px solid var(--line)}
+td.c,td.n{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}td.n{color:var(--mut)}
+tr.new td{background:var(--hi)}tr.bad td{color:var(--warn)}
+.x{padding:2px 9px;line-height:1.2;font-size:18px;color:var(--dan);border-color:transparent;background:transparent}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:min(440px,92vw);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{margin-bottom:10px}.drow{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;display:none;gap:12px;align-items:center;max-width:92vw;z-index:20}
+#toast button{background:transparent;color:inherit;border-color:currentColor;padding:3px 10px}
+.empty{padding:26px;text-align:center}
+.foot{max-width:1200px;margin:0 auto;padding:0 20px 28px;font-size:13px}
+.tagrow{padding-top:4px;padding-bottom:10px}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand"><svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0b6e6e"/><path d="M150 88h184l44 44v280a16 16 0 0 1-16 16H166a16 16 0 0 1-16-16V104a16 16 0 0 1 16-16z" fill="#fff"/><path d="M334 88l44 44h-44z" fill="#a9ddd8"/><g fill="#0b6e6e"><circle cx="190" cy="196" r="13"/><rect x="220" y="185" width="116" height="22" rx="11"/><circle cx="190" cy="252" r="13"/><rect x="220" y="241" width="136" height="22" rx="11"/><circle cx="190" cy="308" r="13"/><rect x="220" y="297" width="100" height="22" rx="11"/></g><circle cx="372" cy="388" r="72" fill="#f2a33a" stroke="#0b6e6e" stroke-width="12"/><g fill="#12302f"><rect x="360" y="356" width="24" height="64" rx="8"/><rect x="340" y="376" width="64" height="24" rx="8"/></g></svg>Gerenciador de FPO</span>
+  <button class="pri" id="imp">Importar arquivo</button>
+  <button class="ghost" id="bk">Salvar backup</button>
+  <button class="ghost" id="rs">Restaurar backup</button>
+  <input type="file" id="file" accept=".fpo,.FPO,.txt" hidden>
+  <input type="file" id="rfile" accept=".json" hidden>
+</div>
+<div class="wrap">
+  <aside><h2>Estabelecimentos</h2><div id="list"></div></aside>
+  <section id="detail"></section>
+</div>
+<div class="foot tagrow"><span class="tag">Contribuição Felipe Grancieri 2026</span></div>
+<p class="mut foot">Os dados ficam gravados somente neste navegador e não são enviados a nenhum servidor. Use “Salvar backup” para guardar uma cópia ou levar os arquivos para outro aparelho. Os arquivos são exportados em .fpo.</p>
+<dialog id="dlg"><div id="dform"></div></dialog>
+<div id="toast"></div>
+<script>
+(function(){
+var DEF='4'+'0000'+'41'+'0'.repeat(13)+'11'+'0'.repeat(10)+'451'+'0'.repeat(32)+'451'+'0000';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var db={ests:[],sel:null},dl=null,flash=null,q='',tt;
+try{var r=localStorage.getItem('fpo:v1');if(r){var j=JSON.parse(r);if(j&&Array.isArray(j.ests))db=j}}catch(e){}
+function save(){try{localStorage.setItem('fpo:v1',JSON.stringify(db))}catch(e){toast('Não foi possível gravar neste navegador. Salve um backup.')}}
+function toast(m,lbl,fn){var t=$('#toast');t.innerHTML='<span>'+esc(m)+'</span>'+(lbl?'<button>'+esc(lbl)+'</button>':'');t.style.display='flex';if(lbl)t.querySelector('button').onclick=function(){t.style.display='none';fn()};clearTimeout(tt);tt=setTimeout(function(){t.style.display='none'},lbl?8000:4500)}
+function ask(title,body,ok,fn){var f=$('#dform');f.innerHTML='<h2>'+esc(title)+'</h2>'+body+'<div class="drow"><button type="button" class="ghost" id="dc">Cancelar</button><button type="button" class="pri" id="dok">'+esc(ok)+'</button></div>';
+$('#dc').onclick=function(){$('#dlg').close()};
+$('#dok').onclick=function(){if(fn()!==false)$('#dlg').close()};
+f.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('#dok').click()}};
+$('#dlg').showModal();var i=f.querySelector('input');if(i)i.focus()}
+var isBad=function(l){return l.length!==97||!/^\d+$/.test(l)};
+var cur=function(){return db.ests.find(function(e){return e.id===db.sel})};
+var digits=function(el){el.oninput=function(){el.value=el.value.replace(/\D/g,'')}};
+
+function renderList(){
+  $('#list').innerHTML=db.ests.length?db.ests.map(function(e){return '<button class="est'+(e.id===db.sel?' on':'')+'" data-id="'+esc(e.id)+'"><b>'+esc(e.name)+'</b><span>CNES '+esc(e.cnes)+' · '+e.lines.length+' registros</span></button>'}).join(''):'<p class="mut">Nenhum estabelecimento gravado. Importe um arquivo .FPO ou .txt para começar.</p>';
+}
+$('#list').onclick=function(ev){var b=ev.target.closest('.est');if(!b)return;db.sel=b.dataset.id;q='';save();renderList();renderDetail()};
+
+function renderDetail(vals){
+  var e=cur(),d=$('#detail');
+  var comp=e&&e.lines.length?e.lines[e.lines.length-1].slice(0,6):'';
+  d.innerHTML=(e?'<div class="head"><div><h1>'+esc(e.name)+'</h1><p class="mut">CNES '+esc(e.cnes)+' · <span id="cnt"></span></p></div><div class="acts"><button class="pri" id="exp">Exportar arquivo</button><button class="ghost" id="rcomp">Alterar competência</button><button class="ghost" id="ren">Renomear</button><button class="ghost danger" id="del">Excluir</button></div></div>':'<div class="card empty"><h1>Nenhum arquivo aberto</h1><p class="mut">Use “Importar arquivo” para gravar um FPO, ou preencha o formulário abaixo para criar um estabelecimento novo.</p></div>')
+  +'<div id="add" class="card"><h2>Incluir procedimento</h2><div class="fields"><label>Competência (AAAAMM)<input id="fc" inputmode="numeric" maxlength="6" placeholder="202610" value="'+esc(comp)+'"></label><label>CNES (7 dígitos)<input id="fn" inputmode="numeric" maxlength="7" placeholder="3021769" value="'+esc(e?e.cnes:'')+'"></label><label>Procedimento (10 dígitos)<input id="fp" inputmode="numeric" maxlength="10" placeholder="0101010010"></label><button type="button" class="pri" id="inc">Incluir</button></div><p id="err" class="err" role="alert"></p></div>'
+  +(e?'<div class="card"><div class="bar"><input id="q" type="search" placeholder="Buscar por competência, CNES ou procedimento" value="'+esc(q)+'"></div><div class="tw"><table><thead><tr><th>#</th><th>Competência</th><th>CNES</th><th>Procedimento</th><th>Complemento</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p id="more" class="mut"></p></div>':'');
+  ['#fc','#fn','#fp'].forEach(function(s){digits($(s))});
+  if(vals){$('#fc').value=vals[0];$('#fn').value=vals[1];$('#fp').focus()}
+  $('#inc').onclick=onAdd;$('#add').onkeydown=function(ev){if(ev.key==='Enter')onAdd(ev)};
+  if(e){
+    $('#exp').onclick=function(){exp(e)};
+    $('#q').oninput=function(){q=this.value.trim();renderRows()};
+    $('#rows').onclick=function(ev){var b=ev.target.closest('.x');if(b)delRow(e,+b.dataset.i)};
+    $('#rcomp').onclick=function(){ask('Alterar competência','<p class="mut">A nova competência será aplicada a todos os '+e.lines.length+' registros de '+esc(e.name)+'.</p><label>Nova competência (AAAAMM)<input id="nc" inputmode="numeric" maxlength="6" value="'+esc(comp)+'"></label>','Aplicar',function(){var c=$('#nc').value.replace(/\D/g,''),m=+c.slice(4,6);if(c.length!==6||m<1||m>12){toast('Informe uma competência válida, como 202611.');return false}
+      var mx=e.lines.reduce(function(a,l){return l.slice(0,6)>a?l.slice(0,6):a},'');
+      if(c<mx){toast('A competência não pode ser inferior à atual ('+mx+').');return false}
+      e.lines=e.lines.map(function(l){return c+l.slice(6)});save();renderDetail();toast('Competência atualizada.')});digits($('#nc'))};
+    $('#ren').onclick=function(){ask('Renomear estabelecimento','<label>Nome<input id="nn" value="'+esc(e.name)+'"></label>','Salvar',function(){var n=$('#nn').value.trim();if(!n){toast('Informe o nome.');return false}e.name=n;save();renderList();renderDetail()})};
+    $('#del').onclick=function(){ask('Excluir estabelecimento','<p>Apagar “'+esc(e.name)+'” e seus '+e.lines.length+' registros deste navegador? Exporte o arquivo antes se precisar dele.</p>','Excluir',function(){db.ests=db.ests.filter(function(x){return x!==e});db.sel=db.ests.length?db.ests[0].id:null;save();renderList();renderDetail()})};
+    renderRows();
+  }
+}
+function renderRows(){
+  var e=cur();if(!e)return;var rows=[];
+  e.lines.forEach(function(l,i){if(!q||l.slice(0,23).indexOf(q)>-1)rows.push(i)});
+  $('#cnt').textContent=e.lines.length+' registros'+(q?' · '+rows.length+' na busca':'');
+  $('#rows').innerHTML=rows.slice(0,400).map(function(i){var l=e.lines[i];return '<tr id="r'+i+'" class="'+(isBad(l)?'bad ':'')+(i===flash?'new':'')+'"><td class="n">'+(i+1)+'</td><td class="c">'+esc(l.slice(0,6))+'</td><td class="c">'+esc(l.slice(6,13))+'</td><td class="c">'+esc(l.slice(13,23))+'</td><td class="c mut" title="'+esc(l.slice(23))+'">'+esc(l.slice(23,41))+'…</td><td><button class="x" data-i="'+i+'" aria-label="Remover linha '+(i+1)+'">×</button></td></tr>'}).join('')||'<tr><td colspan="6" class="mut">Nenhum registro encontrado.</td></tr>';
+  $('#more').textContent=rows.length>400?'Mostrando 400 de '+rows.length+'. Use a busca para filtrar.':'';
+  if(flash!==null){var r=$('#r'+flash);if(r)r.scrollIntoView({block:'center'});flash=null}
+}
+function delRow(e,i){var l=e.lines[i];e.lines.splice(i,1);save();renderList();renderRows();toast('Linha '+(i+1)+' removida.','Desfazer',function(){e.lines.splice(i,0,l);save();renderList();renderRows()})}
+
+function onAdd(ev){
+  ev.preventDefault();
+  var c=$('#fc').value,n=$('#fn').value,p=$('#fp').value,er=$('#err'),m=+c.slice(4,6);
+  var len=function(l,v,k){return v.length!==k?l+' deve ter '+k+' dígitos (foram digitados '+v.length+').':''};
+  var msg=len('Competência',c,6)||((m<1||m>12)?'Competência inválida: o mês deve estar entre 01 e 12.':'')||len('CNES',n,7)||len('Procedimento',p,10);
+  if(msg){er.textContent=msg;return}
+  er.textContent='';
+  var e=db.ests.find(function(x){return x.cnes===n});
+  function put(){
+    var mx=e.lines.reduce(function(a,l){return l.slice(0,6)>a?l.slice(0,6):a},'');
+    if(c<mx){er.textContent='A competência não pode ser inferior à atual do arquivo ('+mx+').';return}
+    if(e.lines.some(function(l){return l.slice(6,23)===n+p})){toast('Esse procedimento já existe neste arquivo.');return}
+    var up=mx&&c>mx;
+    if(up)e.lines=e.lines.map(function(l){return c+l.slice(6)});
+    e.lines.push(c+n+p+e.tail);db.sel=e.id;flash=e.lines.length-1;q='';save();renderList();renderDetail([c,n]);
+    toast(up?'Competência de todos os registros atualizada de '+mx+' para '+c+'. Procedimento '+p+' incluído.':'Procedimento '+p+' incluído em '+e.name+'.');
+  }
+  if(e)put();
+  else ask('Novo estabelecimento','<p class="mut">O CNES '+esc(n)+' ainda não está gravado. Informe o nome para criar o arquivo.</p><label>Nome do estabelecimento<input id="nn"></label>','Criar e incluir',function(){var nm=$('#nn').value.trim();if(!nm){toast('Informe o nome.');return false}e={id:'e'+Date.now(),name:nm,cnes:n,tail:DEF,lines:[]};db.ests.push(e);put()});
+}
+
+function importText(text,fname){
+  var lines=text.split(/\r?\n/).filter(function(l){return l.trim()});
+  if(!lines.length){toast('O arquivo está vazio.');return}
+  var g={};lines.forEach(function(l){var k=l.slice(6,13);(g[k]=g[k]||[]).push(l)});
+  var keys=Object.keys(g),bad=lines.filter(isBad).length;
+  var guess=fname.replace(/\.[^.]+$/,'').replace(/^FPO[_ -]*/i,'').replace(/_+/g,' ').replace(/[\s\d()]*$/,'').trim();
+  var body='<p class="mut">'+lines.length+' registros encontrados em '+keys.length+' CNES.'+(bad?' <b class="warn">'+bad+' linha(s) fora do padrão de 97 dígitos.</b>':'')+'</p>'+keys.map(function(k){var ex=db.ests.find(function(x){return x.cnes===k});return '<label>CNES '+esc(k)+' · '+g[k].length+' registros'+(ex?' · já gravado, será substituído':'')+'<input data-k="'+esc(k)+'" placeholder="Nome do estabelecimento" value="'+esc(ex?ex.name:guess)+'"></label>'}).join('');
+  ask('Nome do estabelecimento',body,'Gravar',function(){
+    var ins=[].slice.call(document.querySelectorAll('#dform [data-k]'));
+    if(ins.some(function(i){return !i.value.trim()})){toast('Informe o nome de cada estabelecimento.');return false}
+    ins.forEach(function(i){var k=i.dataset.k,ls=g[k],ex=db.ests.find(function(x){return x.cnes===k});
+      var o={id:ex?ex.id:'e'+Date.now()+k,name:i.value.trim(),cnes:k,tail:ls[0].slice(23)||DEF,lines:ls};
+      if(ex)Object.assign(ex,o);else db.ests.push(o);db.sel=o.id});
+    q='';save();renderList();renderDetail();toast('Arquivo gravado: '+lines.length+' registros.')});
+}
+
+var LOCAL=!(window.claude&&window.claude.use);
+async function out(name,data){if(LOCAL){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}
+  if(!dl)throw{code:'unavailable'};await dl.save({filename:name,data:data})}
+async function exp(e){
+  
+  var comp=e.lines.length?e.lines[0].slice(0,6):'';
+  try{await out('FPO_'+e.name.replace(/[^\w-]+/g,'_')+'_'+comp+(LOCAL?'.fpo':'.txt'),e.lines.join('\r\n'));toast(LOCAL?'Arquivo .fpo exportado.':'Exportado como .txt (esta versão não salva .fpo). Renomeie para .fpo.')}
+  catch(x){if(!x||x.code!=='declined')toast('Não foi possível exportar o arquivo.')}
+}
+async function backup(){
+  
+  if(!db.ests.length){toast('Não há nada para salvar ainda.');return}
+  try{await out('backup-fpo.json',JSON.stringify(db));toast('Backup salvo.')}catch(x){if(!x||x.code!=='declined')toast('Não foi possível salvar o backup.')}
+}
+
+$('#imp').onclick=function(){$('#file').click()};
+$('#file').onchange=async function(ev){var f=ev.target.files[0];ev.target.value='';if(f)importText(await f.text(),f.name)};
+$('#bk').onclick=backup;
+$('#rs').onclick=function(){$('#rfile').click()};
+$('#rfile').onchange=async function(ev){var f=ev.target.files[0];ev.target.value='';if(!f)return;
+  try{var j=JSON.parse(await f.text());if(!j||!Array.isArray(j.ests))throw 0;
+    j.ests.forEach(function(x){var i=db.ests.findIndex(function(y){return y.cnes===x.cnes});if(i>-1)db.ests[i]=x;else db.ests.push(x)});
+    db.sel=db.sel||(db.ests[0]&&db.ests[0].id);save();renderList();renderDetail();toast('Backup restaurado.')}
+  catch(e){toast('Esse arquivo não é um backup válido.')}};
+document.addEventListener('dragover',function(e){e.preventDefault()});
+document.addEventListener('drop',async function(e){e.preventDefault();var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)importText(await f.text(),f.name)});
+
+if(!db.sel&&db.ests.length)db.sel=db.ests[0].id;
+renderList();renderDetail();
+try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){dl=d}).catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>
